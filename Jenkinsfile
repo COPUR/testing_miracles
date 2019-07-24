@@ -13,7 +13,6 @@ pipeline {
                     sh "mvn clean package -DskipTests=true"
                 }
           }
-
           stage("Unit test") {
                 steps {
                     sh "mvn test"

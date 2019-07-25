@@ -4,12 +4,12 @@ pipeline {
 
           stage("Compile") {
                 steps {
-                    sh "mvn clean package -DskipTests=true"
+                    sh "./mvnw clean package -DskipTests=true"
                 }
           }
           stage("Unit test") {
                 steps {
-                    sh "mvn test"
+                    sh "./mvnw test"
                 }
           }
 

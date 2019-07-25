@@ -10,12 +10,12 @@ pipeline {
 
           stage("Compile") {
                 steps {
-                    sh "./mvnw clean package -DskipTests=true"
+                    sh "mvnw clean package -DskipTests=true"
                 }
           }
           stage("Unit test") {
                 steps {
-                    sh "./mvnw test"
+                    sh "mvnw test"
                 }
           }
 
@@ -24,6 +24,8 @@ pipeline {
                     branch 'master'
                 }
                 steps {
+                    sh "ps -ef | grep gs-spring-boot-0.1.0.jar | grep -v grep | awk '{print $2}' | xargs kill -15"
+                    sh "sleep 5"
                     sh "java -jar gs-spring-boot-0.1.0.jar &"
                 }
           }

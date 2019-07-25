@@ -6,7 +6,7 @@ import java.net.URL
 pipeline {
      agent any
      tools {
-             mvn 'Maven 3.5.4'
+             maven 'Maven 3.5.4'
          }
      stages {
 

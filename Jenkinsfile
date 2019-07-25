@@ -5,11 +5,13 @@ import java.net.URL
 
 pipeline {
      agent any
+     tools {
+             mvn 'Maven 3.5.4'
+         }
      stages {
 
           stage("Compile") {
                 steps {
-                    sh "mvn --version"
                     sh "mvn clean package -DskipTests=true"
                 }
           }

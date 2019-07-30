@@ -7,6 +7,7 @@ pipeline {
                     sh "/opt/maven/bin/mvn clean package -DskipTests=true"
                 }
           }
+
           stage("Unit test") {
                 steps {
                     sh "/opt/maven/bin/mvn test"

@@ -19,8 +19,10 @@ pipeline {
                     branch 'master'
                 }
                 steps {
-                   sh "rsync -azvh target/gs-spring-boot-0.1.0.jar /var/lib/jenkins/jobs/testingMiracles/scripts"
-                   sh "sh /var/lib/jenkins/jobs/testingMiracles/scripts/start.sh"
+                   withEnv(['JENKINS_NODE_COOKIE=dontkill']) {
+                        sh "rsync -azvh target/gs-spring-boot-0.1.0.jar /var/lib/jenkins/jobs/testingMiracles/scripts"
+                        sh "sh /var/lib/jenkins/jobs/testingMiracles/scripts/start.sh"
+                   }
                 }
           }
 

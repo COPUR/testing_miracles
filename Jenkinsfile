@@ -18,7 +18,8 @@ pipeline {
                     branch 'master'
                 }
                 steps {
-                    sh "java -jar gs-spring-boot-0.1.0.jar &"
+                   sh "rsync -azvh target/gs-spring-boot-0.1.0.jar /var/lib/jenkins/jobs/testingMiracles/scripts"
+                   sh "sh /var/lib/jenkins/jobs/testingMiracles/scripts/start.sh"
                 }
           }
 

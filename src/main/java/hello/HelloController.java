@@ -8,7 +8,7 @@ public class HelloController {
     
     @RequestMapping("/")
     public String index() {
-        return "Greetings from Mapfre...!!!";
+        return "Greetings from Mapfre...!!!V2";
     }
 
 }

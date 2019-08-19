@@ -1,24 +1,7 @@
 pipeline {
      agent any
-     parameters {
-             gitParameter name: 'REVISION',
-                          type: 'PT_REVISION',
-                          defaultValue: 'master'
-     }
-     stages {
 
-          stage('Checkout') {
-                 steps {
-                                 checkout([$class: 'GitSCM',
-                                           branches: [[name: "${params.REVISION}"]],
-                                           doGenerateSubmoduleConfigurations: false,
-                                           extensions: [],
-                                           gitTool: 'Default',
-                                           submoduleCfg: [],
-                                           userRemoteConfigs: [[url: 'https://github.com/jenkinsci/git-parameter-plugin.git']]
-                                         ])
-                             }
-          }
+     stages {
 
           stage("Compile") {
                 steps {

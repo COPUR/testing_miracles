@@ -1,6 +1,19 @@
 pipeline {
      agent any
+     parameters {
+             gitParameter name: 'REVISION',
+                          type: 'PT_REVISION',
+                          defaultValue: 'master'
+     }
      stages {
+
+          stage('Checkout') {
+                 steps {
+                     checkout([$class: 'GitSCM',
+                               branches: [[name: "${params.REVISION}"]]
+                             ])
+                 }
+          }
 
           stage("Compile") {
                 steps {

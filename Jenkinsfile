@@ -9,10 +9,15 @@ pipeline {
 
           stage('Checkout') {
                  steps {
-                     checkout([$class: 'GitSCM',
-                               branches: [[name: "${params.REVISION}"]]
-                             ])
-                 }
+                                 checkout([$class: 'GitSCM',
+                                           branches: [[name: "${params.REVISION}"]],
+                                           doGenerateSubmoduleConfigurations: false,
+                                           extensions: [],
+                                           gitTool: 'Default',
+                                           submoduleCfg: [],
+                                           userRemoteConfigs: [[url: 'https://github.com/jenkinsci/git-parameter-plugin.git']]
+                                         ])
+                             }
           }
 
           stage("Compile") {

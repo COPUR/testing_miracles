@@ -3,7 +3,8 @@ pipeline {
      parameters {
                   gitParameter name: 'REVISION',
                                type: 'PT_REVISION',
-                               defaultValue: 'master'
+                               defaultValue: 'master',
+                               description: 'Automated revision to be deployed'
      }
      stages {
 

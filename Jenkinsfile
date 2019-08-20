@@ -1,6 +1,10 @@
 pipeline {
      agent any
-
+     parameters {
+                  gitParameter name: 'REVISION',
+                               type: 'PT_REVISION',
+                               defaultValue: 'master'
+     }
      stages {
 
           stage("Compile") {

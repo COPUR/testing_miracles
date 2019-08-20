@@ -10,12 +10,7 @@ pipeline {
             stage('Checkout') {
                              steps {
                                              checkout([$class: 'GitSCM',
-                                                       branches: [[name: "${params.REVISION}"]],
-                                                       doGenerateSubmoduleConfigurations: false,
-                                                       extensions: [],
-                                                       gitTool: 'Default',
-                                                       submoduleCfg: [],
-                                                       userRemoteConfigs: [[url: 'https://github.com/COPUR/testing_miracles.git']]
+                                                       branches: [[name: "${params.REVISION}"]]
                                                      ])
                                          }
                       }

@@ -14,7 +14,8 @@ pipeline {
                                                        doGenerateSubmoduleConfigurations: false,
                                                        extensions: [],
                                                        gitTool: 'Default',
-                                                       submoduleCfg: []
+                                                       submoduleCfg: [],
+                                                       userRemoteConfigs: [[url: 'https://github.com/COPUR/testing_miracles.git']]
                                                      ])
                                          }
                       }

@@ -8,7 +8,7 @@ public class HelloController {
     
     @RequestMapping("/")
     public String index() {
-        return "parameterized!!!v6";
+        return "parameterized!!!v7";
     }
 
 }

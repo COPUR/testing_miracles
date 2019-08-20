@@ -7,6 +7,18 @@ pipeline {
      }
      stages {
 
+            stage('Checkout') {
+                             steps {
+                                             checkout([$class: 'GitSCM',
+                                                       branches: [[name: "${params.REVISION}"]],
+                                                       doGenerateSubmoduleConfigurations: false,
+                                                       extensions: [],
+                                                       gitTool: 'Default',
+                                                       submoduleCfg: []
+                                                     ])
+                                         }
+                      }
+
           stage("Compile") {
                 steps {
                     sh "/opt/maven/bin/mvn clean package -DskipTests=true"

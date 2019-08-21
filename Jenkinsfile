@@ -10,6 +10,8 @@ pipeline {
 
             stage('Checkout') {
                              steps {
+                             echo 'soyle kardes'
+                             echo "Building configuration: ${params.REVISION}"
                                              checkout([$class: 'GitSCM',
                                                        branches: [[name: "${params.REVISION}"]],
                                                        doGenerateSubmoduleConfigurations: false,

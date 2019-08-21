@@ -43,8 +43,7 @@ pipeline {
                 steps {
                    withEnv(['JENKINS_NODE_COOKIE=dontkill']) {
                         sh "rsync -azvh target/gs-spring-boot-0.1.0.jar /var/lib/jenkins/jobs"
-                        sh "rsync -azvh /var/lib/jenkins/jobs/yml/${params.REVISION}.yml /var/lib/jenkins/jobs"
-                        sh "mv /var/lib/jenkins/jobs/yml/${params.REVISION}.yml /var/lib/jenkins/jobs/config.yml"
+                        sh "cp /var/lib/jenkins/jobs/yml/${params.REVISION}.yml /var/lib/jenkins/jobs/config.yml"
                         sh "sh /var/lib/jenkins/jobs/start.sh"
                    }
                 }
